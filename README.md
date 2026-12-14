@@ -44,7 +44,7 @@ Skills live in `.claude/skills/` and are picked up automatically when Claude Cod
 
 ### RFP and pursuit skills
 
-`brief-to-lovable` orchestrates the post-brief pursuit sequence, from research to submission package. More pursuit skills are being added; see `setup-guide/06-rfp-skills.md` for the list and install status.
+`pursuit-response` runs a pursuit from RFP to submitted Word response and into orals, calling `external-research`, `review-capture`, `solution-brief`, `evaluator-personas`, `price-benchmarking`, `pursuit-scoring` and `orals-working-session`. `brief-to-lovable` and `submission-package` are the older Lovable route and are superseded by `pursuit-response`. See `setup-guide/06-rfp-skills.md` for the full list, install status and prerequisites.
 
 ## Using it with Claude
 

@@ -79,6 +79,10 @@ Check in GitHub: you should see all folders, `CLAUDE.md`, `README.md` and a comm
 
 Open `CLAUDE.md` and fill in the **Owner profile**. Then follow [Step 3: Make it yours](03-customize.md) and [Step 4: Daily and weekly workflow](04-daily-workflow.md).
 
+## 8. Install your team's skills (you)
+
+Attach each `.skill` file in a Claude session that has the repo attached with push access and say: "Install this skill into my brain repo and add it to the setup guide." For the RFP and pursuit set, see [Step 6: RFP and pursuit skills](06-rfp-skills.md), which lists every skill, its status, which one is the current orchestrator and what each needs to run.
+
 ## Why this order
 
 - An empty private repo avoids merge conflicts on the first push.
