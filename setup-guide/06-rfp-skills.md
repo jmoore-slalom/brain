@@ -20,10 +20,10 @@ These skills take a pursuit from an RFP in hand to a submitted response and into
 | `price-benchmarking` | Benchmarks the fee against modeled competitor bids and turns it into a pricing position | Installed |
 | `pursuit-scoring` | Compliance screen, then scores against the client's questions, matrix, competition and evaluator arithmetic (includes `references/prompts.md`) | Installed |
 | `orals-working-session` | After downselect: builds working-session slides to the client's agenda and runs a persona pass on an orals deck | Installed |
-| `brief-to-lovable` | Older orchestrator for the Lovable-site route | Installed, **superseded** (see below) |
-| `submission-package` | Older packaging skill that builds a PDF from a brief and a Lovable site | Installed, **superseded** (see below) |
-| `slop-audit` | Editorial passes: an edit, then a check for AI language | Not yet received |
-| `lovable-fixes-prompt` | Turns persona-pass findings into a fix prompt for a Lovable site or deck | Not yet received |
+| `brief-to-lovable` | Older orchestrator for the Lovable-site route | **Archived** at `archive/skills/brief-to-lovable/` (superseded by `pursuit-response`) |
+| `submission-package` | Older packaging skill that builds a PDF from a brief and a Lovable site | **Archived** at `archive/skills/submission-package/` (superseded by `pursuit-response`) |
+| `slop-audit` | Editorial passes: an edit, then a check for AI language. Only the older Lovable route calls it | Not installed (not needed for the current route) |
+| `lovable-fixes-prompt` | Turns persona-pass findings into a fix prompt for a Lovable site or deck. Only the older Lovable route calls it | Not installed (not needed for the current route) |
 
 Add each new skill to this table as it arrives.
 
@@ -31,12 +31,17 @@ Add each new skill to this table as it arrives.
 
 `pursuit-response` states that it replaces `brief-to-lovable` and `submission-package`. It builds the response as a Word document in the firm template, with no separate site and no second tool. The two older skills describe the earlier route: a Lovable site plus a PDF package.
 
-Both older skills are installed, because they were part of the original set. Their descriptions overlap with `pursuit-response` (both trigger on "run the pursuit process"), so Claude may pick the wrong one. Decide which route your team uses and then do one of the following:
+The two older skills were part of the original set, and their descriptions overlap with `pursuit-response` (both trigger on "run the pursuit process"), so Claude could pick the wrong one. This setup uses the Word-response route, so both were moved with `git mv` from `.claude/skills/` to `archive/skills/`. Claude no longer loads them, and their history is kept.
 
-- **Word-response route (current):** move `brief-to-lovable` and `submission-package` to `archive/skills/`, outside `.claude/skills/`, so Claude stops loading them. Keep them for reference.
-- **Lovable route:** keep the older pair and install `slop-audit` and `lovable-fixes-prompt`. Consider archiving `pursuit-response` so it does not compete.
+If you set this up yourself, do the same once you install the full set:
 
-Until you decide, name the skill in your request, for example "use pursuit-response to run the pursuit."
+```
+mkdir -p archive/skills
+git mv .claude/skills/brief-to-lovable archive/skills/
+git mv .claude/skills/submission-package archive/skills/
+```
+
+To use the Lovable route instead, move them back, install `slop-audit` and `lovable-fixes-prompt`, and archive `pursuit-response` so it does not compete. `slop-audit` and `lovable-fixes-prompt` are only called by the older route, so the Word-response route does not need them.
 
 ## How the skills fit together
 
