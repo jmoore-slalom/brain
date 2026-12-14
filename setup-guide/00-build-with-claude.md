@@ -81,7 +81,7 @@ Open `CLAUDE.md` and fill in the **Owner profile**. Then follow [Step 3: Make it
 
 ## 8. Install your team's skills (you)
 
-Attach each `.skill` file in a Claude session that has the repo attached with push access and say: "Install this skill into my brain repo and add it to the setup guide." For the RFP and pursuit set, see [Step 6: RFP and pursuit skills](06-rfp-skills.md), which lists every skill, its status, which one is the current orchestrator and what each needs to run.
+Attach each `.skill` file in a Claude session that has the repo attached with push access and say: "Install this skill into my brain repo and add it to the setup guide." For the RFP and pursuit set, see [Step 6: RFP and pursuit skills](06-rfp-skills.md), which lists every skill, its status, which one is the current orchestrator and what each needs to run. Then read [Step 7: Running a pursuit with the skills](07-pursuit-process.md) for the process and the full training microsite.
 
 ## Why this order
 

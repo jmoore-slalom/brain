@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-Driven RFP Delivery Training</title>
+<meta name="claude:search" content="A Slalom-branded training microsite for the spec-driven, AI-accelerated RFP response process. Readers move through seven sections: why RFP responses are evolving, setup, roles, the process at a glance, each stage in detail, gates and governance, and practice resources. It reads like an internal playbook with a sticky section menu, phase-colored cards, tables and items still to confirm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident internal playbook, plain and direct, written for pursuit teams learning a new way of working.
+   IDEA: the Slalom training deck turned into a field guide: colored section dividers become full-width bands, slides become sections.
+   PICTURE: the four-phase run (Spec, Generate, Test, Ship) drawn large in the hero, and phase color carried through every step card.
+   COLOUR and TYPE: Slalom blue dominant, navy support, cyan/coral/lavender/lime only as section and phase accents; Avenir Next with Nunito Sans fallback.
+   LAYOUT: one reading column up to 1180px, a sticky scrolling section bar, full-bleed section headers in the template's divider colors. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d1320);--ink:light-dark(#151515,#eef1f6);--muted:light-dark(#5a6270,#a7b0bf);
+ --panel:light-dark(#f1f4fa,#172033);--line:light-dark(#dbe1ea,#2a3448);
+ --blue:#0C62FB;--navy:#002FAF;--cyan:#1BE1F2;--coral:#FF4D5F;--lav:#C7B9FF;--lime:#DEFF4D;
+ --link:light-dark(#0C62FB,#7aa8ff);--hed:light-dark(#002FAF,#9fb9ff);
+ --tbc-bg:light-dark(#ffe4e7,#3a1219);--tbc-ink:light-dark(#a8001b,#ff9aa5);
+ --font:"Avenir Next LT Pro","Avenir Next","Nunito Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--font);overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin:56px 0 8px}
+h3{font-size:19px;font-weight:800;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--link)}a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.sub{color:var(--muted);font-size:17px;margin-bottom:22px}
+.tbc{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tbc-bg);color:var(--tbc-ink);white-space:nowrap;vertical-align:middle}
+.ok{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--lime);color:#1d2400;white-space:nowrap}
+.skill{font-size:13px;font-weight:700;color:var(--muted)}
+code{font-size:.9em}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border-radius:10px;padding:18px 18px 16px}
+.card p{font-size:15.5px;margin-bottom:6px}
+.card .n{font-size:28px;font-weight:800;color:var(--link);line-height:1;margin-bottom:8px;display:block}
+.out{border:1.5px solid var(--line);border-radius:10px;padding:18px}
+.out.warn{border-color:var(--coral)}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px;font-size:15.5px}
+.rule{background:var(--navy);color:#fff;border-radius:10px;padding:20px 24px;font-size:18px;margin:18px 0}
+.rule a{color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;font-size:13px;padding:10px 12px}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--panel)}
+.scroll{overflow-x:auto}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.side{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.side .logo{width:92px;color:var(--link);display:block}
+.side .brand{display:flex;flex-direction:column;gap:6px;padding:18px 20px 12px}
+.side .brand span{font-size:13px;font-weight:700;color:var(--muted)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 14px 10px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:700;padding:8px 10px;border-radius:7px;min-height:40px;display:flex;align-items:center;gap:8px}
+.nav a i{font-style:normal;font-size:12.5px;color:var(--muted);width:20px}
+.nav a.sn{font-weight:500;font-size:14px;padding:5px 10px 5px 38px;min-height:32px;display:none}
+.nav a:hover,.nav a.on{background:var(--panel);color:var(--link)}
+.nav a.on i{color:var(--link)}
+.tip{display:none;margin:14px 20px 24px;padding:12px 14px;border-radius:8px;background:var(--panel);font-size:13.5px;line-height:1.45;color:var(--muted)}
+.tip b{color:var(--ink)}
+@media(min-width:1000px){
+ body{display:grid;grid-template-columns:260px minmax(0,1fr)}
+ html{scroll-padding-top:16px}
+ .side{position:sticky;top:0;height:100vh;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);scrollbar-width:thin}
+ .nav{flex-direction:column;overflow:visible;padding:4px 12px}
+ .nav a.sn{display:flex}
+ .tip{display:block}
+}
+.cbtn{font:inherit;font-size:13px;font-weight:700;color:var(--link);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer;vertical-align:middle;margin-left:10px;white-space:nowrap}
+.cbtn:hover{border-color:var(--link)}
+.cbtn[hidden]{display:none}
+</style>
+<aside class="side">
+ <div class="brand"><svg class="logo" viewBox="0 0 216 56.1" role="img" aria-label="Slalom"><g fill="currentColor"><path d="M39.2 50.7C39.2 53.1 41.1 55 43.5 55L49.8 55 49.8 0 39.2 0 39.2 50.7Z"/><path d="M82.5 19.9C79.9 16.7 76.1 14.5 70.7 14.5 59.8 14.5 51.6 23.4 51.6 35.3 51.6 47.2 59.8 56.1 70.7 56.1 76.1 56.1 79.9 53.9 82.5 50.7L82.5 50.8C82.5 53.2 84.4 55.1 86.8 55.1L92.9 55.1 92.9 15.6 82.4 15.6 82.5 19.9ZM72.6 46.2C66.4 46.2 62.4 41.3 62.4 35.3 62.4 29.3 66.4 24.4 72.6 24.4 78.7 24.4 82.8 29 82.8 35.3 82.8 41.5 78.7 46.2 72.6 46.2Z"/><path d="M95.6 50.7C95.6 53.1 97.5 55 99.9 55L106.2 55 106.2 0 95.6 0 95.6 50.7Z"/><path d="M129.2 14.5C116.9 14.5 107.9 23.4 107.9 35.3 107.9 47.2 116.9 56.1 129.2 56.1 141.5 56.1 150.6 47.2 150.6 35.3 150.6 23.4 141.5 14.5 129.2 14.5ZM129.2 46.2C123.2 46.2 118.7 41.7 118.7 35.3 118.7 28.9 123.2 24.4 129.2 24.4 135.2 24.4 139.7 28.9 139.7 35.3 139.7 41.7 135.2 46.2 129.2 46.2Z"/><path d="M200.4 14.5C195.2 14.5 190 16.3 187 21.3 184.4 17.1 179.7 14.5 174 14.5 169.5 14.5 165.2 16 162.4 20.2L162.4 15.6 152 15.6 152 50.8C152 53.2 153.9 55.1 156.3 55.1L162.6 55.1 162.6 33.4C162.6 27.4 166.4 24.5 171 24.5 175.9 24.5 178.7 27.6 178.7 33.3L178.7 50.7C178.7 53.1 180.6 55 183 55L189.3 55 189.3 33.4C189.3 27.4 193.1 24.5 197.7 24.5 202.5 24.5 205.4 27.6 205.4 33.3L205.4 50.7C205.4 53.1 207.3 55 209.7 55L216 55 216 29.9C216 20.7 209.7 14.5 200.4 14.5Z"/><path d="M22.7 31 17.9 30.4C14.3 29.8 12 29.2 12.1 26.9 12.1 24.7 14 23.4 18 23.4 21.9 23.5 25.9 24.6 29 25.8 31.1 26.6 33.6 25.7 34.5 23.6L36.5 19.3C31.3 16.6 25.3 14.8 18.2 14.7 8.9 14.4 1.2 18.7 1 26.9 0.9 33.3 3.8 37.7 15.3 39.5L17.7 39.8C22.8 40.5 26.6 40.7 26.6 43.5 26.5 46.4 23.5 47.4 17.6 47.3 11.7 47.2 6.2 44.4 3.7 43L0 51.2C5.5 54.5 12.1 56.1 17.5 56.2 30.8 56.4 37.5 51.7 37.6 43.5 37.7 36.1 31.3 32 22.7 31Z"/></g></svg><span>Accelerated RFP · Training</span></div>
+ <nav class="nav" aria-label="Sections">
+  <a href="#evolving"><i>01</i>How RFPs are evolving</a>
+  <a href="#setup"><i>02</i>Getting set up</a>
+  <a href="#roles"><i>03</i>Roles and expectations</a>
+  <a href="#process"><i>04</i>The process at a glance</a>
+  <a href="#stages"><i>05</i>Stage by stage</a>
+  <a class="sn" href="#kickoff">Kickoff</a>
+  <a class="sn" href="#repo">Context hub</a>
+  <a class="sn" href="#dealforge">Deal Forge</a>
+  <a class="sn" href="#brief">Solution brief</a>
+  <a class="sn" href="#review">Solution brief review</a>
+  <a class="sn" href="#generate">Generate and fix</a>
+  <a class="sn" href="#test">Test the draft</a>
+  <a class="sn" href="#dealreview">Deal review</a>
+  <a class="sn" href="#redteam">Red team and package</a>
+  <a class="sn" href="#orals">Orals</a>
+  <a href="#gates"><i>06</i>Gates and governance</a>
+  <a href="#practice"><i>07</i>Practice and resources</a>
+ </nav>
+ <p class="tip"><b>Leave feedback:</b> use a <b>Comment</b> button beside any heading, or turn on comment mode and click anything on the page.</p>
+</aside>
+<main>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,64px)}
+.hero .kick{font-size:14px;font-weight:700;opacity:.9;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1.02;max-width:14ch}
+.hero .lede{font-size:clamp(18px,2vw,21px);max-width:58ch;margin:18px 0 30px}
+.run{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.run div{border-radius:10px;padding:16px 16px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.run b{font-size:clamp(20px,2.4vw,28px);font-weight:800}
+.run span{font-size:15px;line-height:1.4}
+.run .p1{background:var(--navy);color:#fff}.run .p2{background:#fff;color:var(--navy)}.run .p3{background:var(--cyan);color:#05262a}.run .p4{background:var(--lime);color:#1d2400}
+.run div:not(:last-child)::after{content:"";position:absolute;right:-9px;top:22px;border:7px solid transparent;border-left-color:#fff;z-index:1}
+@media(max-width:700px){.run{grid-template-columns:repeat(2,minmax(0,1fr))}.run div::after{display:none}}
+.hero .meta{font-size:14px;margin-top:22px;opacity:.92}
+.hero .meta .tbc{background:#fff;color:#a8001b}
+</style>
+<section class="hero"><div class="wrap">
+ <div class="kick">Slalom · Accelerated RFP · Training</div>
+ <h1>Spec-Driven RFP Delivery</h1>
+ <p class="lede">How a pursuit team gets from an RFP to a rehearsed orals team: the roles, the meetings, the artifacts and the Claude skills behind each step.</p>
+ <div class="run" role="list" aria-label="The four phases">
+  <div class="p1" role="listitem"><b>Spec</b><span>A one-page solution brief the team has argued over and agreed.</span></div>
+  <div class="p2" role="listitem"><b>Generate</b><span>The full response written using AI skills from the reviewed brief, in the RFP's structure.</span></div>
+  <div class="p3" role="listitem"><b>Test</b><span>Evaluator personas, the client's scoring matrix, competitor pricing.</span></div>
+  <div class="p4" role="listitem"><b>Ship</b><span>Exactly the documents the RFP names, then orals.</span></div>
+ </div>
+ <p class="meta">Draft, December 2026. Built on Laura Huff's process packet. <span class="tbc">To confirm</span> marks content still being finalized.</p>
+</div></section>
+
+<style>
+.band{color:#fff;padding:clamp(30px,4vw,52px) 0;margin-top:64px}
+.band .wrap{display:flex;align-items:baseline;gap:18px}
+.band .num{font-size:clamp(34px,5vw,56px);font-weight:800;opacity:.55}
+.band h2{margin:0;font-size:clamp(30px,4.2vw,48px)}
+.b1{background:var(--navy)}.b2{background:var(--cyan);color:#06272b}.b3{background:var(--coral);color:#2b0006}.b4{background:var(--lav);color:#1c1240}.b5{background:var(--lime);color:#1d2400}
+.ph{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:6px}
+.ph.s{background:var(--navy);color:#fff}.ph.g{background:var(--blue);color:#fff}.ph.t{background:var(--cyan);color:#05262a}.ph.sh{background:var(--lime);color:#1d2400}
+</style>
+
+<!-- 01 -->
+<section id="evolving">
+<div class="band b1"><div class="wrap"><span class="num">01</span><h2>How RFP responses are evolving</h2></div></div>
+<div class="wrap">
+ <h2>Treat the proposal like a spec-first software build</h2>
+ <p class="sub">Agree on what the response must say, then generate and test against it.</p>
+ <div class="rule"><strong>The one rule everything else depends on:</strong> the brief is locked before anyone drafts. Nothing client-facing is generated from a brief the team has not reviewed.</div>
+ <p><strong>The team does not write the content. The team owns the output.</strong> Every generated section has a named reviewer, and nothing ships that its reviewer has not read. Hours shift from drafting to deciding and checking.</p>
+
+ <h2>Reasons RFPs now need a process</h2>
+ <p class="sub">Six truths across the RFPs Slalom is answering now.</p>
+ <div class="grid g3">
+  <div class="card"><span class="n">1</span><h3>RFPs are where the big deals are</h3><p>The largest programs are awarded through structured evaluation. Three McKesson-family RFPs arrived in six weeks.</p></div>
+  <div class="card"><span class="n">2</span><h3>A $5M pursuit can't run like a $250K deal</h3><p>Pursuit Excellence scales the team with complexity. The response process has to scale with the same rigor.</p></div>
+  <div class="card"><span class="n">3</span><h3>The story needs one voice</h3><p>The spec is how the Pursuit Lead's strategy, story and win theme reach every section.</p></div>
+  <div class="card"><span class="n">4</span><h3>Winning solutions cross capabilities</h3><p>The brief forces cross-capability alignment while disagreement is still cheap.</p></div>
+  <div class="card"><span class="n">5</span><h3>Every competitor can generate a response</h3><p>Generated text is table stakes. Judgment is the edge: personas and sign-offs meet the critics first.</p></div>
+  <div class="card"><span class="n">6</span><h3>Orals are won in rehearsal</h3><p>Evaluators buy the team in the room. Rehearsal beats a 200-page response re-read as slides.</p></div>
+ </div>
+ <p class="note">Framing from Building Winning Pursuit Teams (Pursuit Excellence, 2026).</p>
+
+<style>
+.tl{display:grid;gap:22px;margin:8px 0 18px}
+.tl .row b{display:block;font-size:17px}.tl .row span{font-size:14.5px;color:var(--muted)}
+.bar{display:flex;gap:4px;margin-top:8px}
+.bar div{border-radius:6px;padding:14px 12px;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .old{flex:21;background:var(--panel);color:var(--muted)}
+.bar .bld{flex:4;background:var(--blue);color:#fff}.bar .prc{flex:17;background:var(--navy);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px}
+.stats b{font-size:clamp(30px,4vw,40px);font-weight:800;color:var(--link);display:block;line-height:1.05}
+.stats span{font-size:15px}
+</style>
+ <h2>Same response window, spent very differently <span class="tbc">Timeline to confirm</span></h2>
+ <p class="sub">The response takes about four days. The long pole is team agreement and built in orals practice.</p>
+ <div class="tl">
+  <div class="row"><b>The old way</b><span>21 days on the document. Story found four days out. No rehearsal.</span>
+   <div class="bar"><div class="old">Days 1–21 · the document</div></div></div>
+  <div class="row"><b>The spec-driven way</b><span>Response built in four days. The rest goes to preparing for the room.</span>
+   <div class="bar"><div class="bld">1–4 · build</div><div class="prc">Days 5–21 · orals practice and team buy-in</div></div></div>
+ </div>
+ <div class="stats">
+  <div><b>4 days</b><span>to a built, signed-off response</span></div>
+  <div><b>1–17 days</b><span>of practice where the team rehearses and refines</span></div>
+ </div>
+ <p class="note">Open: the Summit slide still shows an older five-phase cadence with 12 days of rehearsal, and neither version says which day the written response is submitted.</p>
+
+ <h2>What changes for the pursuit team</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Before</th><th>Spec-driven</th></tr></thead>
+  <tbody>
+   <tr><td>The Pursuit Lead owns the proposal and assembles it</td><td>The Pursuit Lead orchestrates the process that generates the proposal from the signed brief. The team owns the output.</td></tr>
+   <tr><td>Capabilities write their own sections</td><td>Capabilities build the repo, argue the brief, then review and sign off the generated sections.</td></tr>
+   <tr><td>The story emerges as sections are merged</td><td>The story is signed before anything is written.</td></tr>
+   <tr><td>Disagreement surfaces late, in tracked changes</td><td>Disagreement surfaces in the brief review, in the first days, on the record.</td></tr>
+   <tr><td>Orals is built from the response at the end</td><td>Orals practice starts once the response is built and fills most of the calendar.</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<!-- 02 -->
+<style>
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps li{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--panel);border-radius:10px;padding:14px 16px;margin:0}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}.steps span{font-size:15px;color:var(--muted)}
+@media(max-width:600px){.steps li{grid-template-columns:40px minmax(0,1fr)}.steps li>.tbc,.steps li>.ok{grid-column:2;justify-self:start}}
+.hold{border:1.5px dashed var(--coral);border-radius:10px;padding:18px 20px;margin:14px 0}
+.hold h3{color:var(--tbc-ink)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+</style>
+<section id="setup">
+<div class="band b2"><div class="wrap"><span class="num">02</span><h2>Getting set up</h2></div></div>
+<div class="wrap">
+ <h2>Four things to have in place before the kickoff</h2>
+ <p class="sub">New to the training. Items marked to confirm still need an owner and a documented path.</p>
+ <ol class="steps" style="padding:0">
+  <li><div><b>Get Claude and pursuit skills access</b><span>Who requests it, which plan, and how long approval takes.</span></div><span class="tbc">To confirm</span></li>
+  <li><div><b>Set up the project content hub</b><span>Create the folder structure in the Client Management SharePoint to support the pursuit.</span></div><span class="tbc">To confirm</span></li>
+  <li><div><b>Get the Slalom branding template</b><span>Download it from Marketing and attach it in Claude. Steps below.</span></div><span class="ok">Documented</span></li>
+  <li><div><b>Create the input docs for the pursuit kickoff</b><span>Everything the kickoff needs on day one. Listed under the Kickoff stage.</span></div><span class="tbc">To confirm</span></li>
+ </ol>
+
+ <div class="hold"><h3>Getting Claude and skill access</h3><p style="margin:0">Placeholder. How team members request Claude access, which plan they need, and how the pursuit skills are shared with them.</p></div>
+
+ <h2>Seven skills run the process</h2>
+ <p class="sub">Anyone on the team can run them, end to end or one prompt at a time.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Skill</th><th>What it does</th><th>Used in steps</th><th>Access</th></tr></thead>
+  <tbody>
+   <tr><td><strong>pursuit-response</strong></td><td>Kickoff requirements, generated response, packaging</td><td>1, 5, 9</td><td><span class="tbc">To confirm</span></td></tr>
+   <tr><td><strong>review-capture</strong></td><td>Source catalogue, comments table, settled and owed</td><td>2, 4</td><td><span class="tbc">To confirm</span></td></tr>
+   <tr><td><strong>solution-brief</strong></td><td>The one-page brief and the open-items list</td><td>3</td><td><span class="ok">Available</span></td></tr>
+   <tr><td><strong>evaluator-personas</strong></td><td>Evaluator cards and persona passes</td><td>6</td><td><span class="tbc">To confirm</span></td></tr>
+   <tr><td><strong>price-benchmarking</strong></td><td>Fee benchmarked against boutique, Big Four, offshore</td><td>7</td><td><span class="tbc">To confirm</span></td></tr>
+   <tr><td><strong>pursuit-scoring</strong></td><td>Compliance screen and four scores</td><td>8</td><td><span class="ok">Available</span></td></tr>
+   <tr><td><strong>orals-working-session</strong></td><td>Storyboards, slides, panel Q&amp;A</td><td>10</td><td><span class="tbc">To confirm</span></td></tr>
+  </tbody></table></div>
+ <p class="note">"Available" means the training team's account has the skill today. The other five need to be shared by their owner.</p>
+
+ <div class="hold"><h3>Setting up the content hub and folder structure</h3><p style="margin:0">Placeholder. The standard folder structure in the Client Management SharePoint, who creates it, and how the team and Claude reach it.</p></div>
+
+ <h2>Getting the Slalom PowerPoint template</h2>
+ <p class="sub">Claude builds on the real template when you attach it, so masters, fonts and footers match.</p>
+ <div class="flow">
+  <div class="card"><span class="n">1</span><h3>Go to Marketing</h3><p>marketing.slalom.com</p></div>
+  <div class="card"><span class="n">2</span><h3>Open the template library</h3><p>Slalom Build PowerPoint template, on the Marketing SharePoint site</p></div>
+  <div class="card"><span class="n">3</span><h3>Download the 16:9 template</h3><p>Current version: Slalom_PowerPoint_16x9_Sep2026.potx</p></div>
+  <div class="card"><span class="n">4</span><h3>Attach it in Claude</h3><p>Add the file to your chat or to the pursuit project, then ask for the deck</p></div>
+ </div>
+ <p style="margin-top:16px"><strong>Template library:</strong> <a href="https://twodegrees1.sharepoint.com/teams/marketing/Slalom%20%20Build%20Powerpoint%20template/Forms/AllItems.aspx">Slalom Build PowerPoint template (SharePoint)</a></p>
+ <p class="note">Templates are versioned. Check the library for the newest file before each pursuit rather than reusing an old download.</p>
+</div>
+</section>
+
+<!-- 03 -->
+<style>
+.role h3{color:var(--hed)}
+.adds{font-size:14.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.adds b{color:var(--link)}
+.statement{background:var(--navy);color:#fff;padding:clamp(28px,4vw,48px) 0;margin-top:48px}
+.statement h2{margin:0 0 10px;color:#fff}
+.statement p{font-size:18px;max-width:64ch}
+.statement .grid h3{color:#fff;font-size:18px}.statement .grid p{font-size:15.5px;opacity:.92}
+.feel h3{color:var(--hed)}
+</style>
+<section id="roles">
+<div class="band b3"><div class="wrap"><span class="num">03</span><h2>Roles and expectations</h2></div></div>
+<div class="wrap">
+ <h2>The four core roles, recast</h2>
+ <p class="sub">Pursuit Excellence's roles stay. What each does during the response changes.</p>
+ <div class="grid g2">
+  <div class="card role"><h3>Pursuit Lead</h3><p>The orchestrator. Runs the ten steps and the skills; keeps the repo, calendar and open items. Owns strategy, story and win themes and signs the brief. Does not write or own the proposal.</p><div class="adds"><b>Adds to the repo:</b> deal strategy, win themes, competitor intel</div></div>
+  <div class="card role"><h3>Sales Solution Lead</h3><p>Signs the approach in the brief and supplies the staffing plan the brief and response are built from. Speaks to the whole solution in orals.</p><div class="adds"><b>Adds to the repo:</b> prior solutions, architecture, estimates, staffing plan</div></div>
+  <div class="card role"><h3>Accountable Executive</h3><p>Signs off as before, but joins the brief review so sign-off is not the first read.</p><div class="adds"><b>Adds to the repo:</b> prior SOWs, commercial history, executive relationships</div></div>
+  <div class="card role"><h3>Relationship Lead</h3><p>Supplies what the team knows about the evaluators, which the personas are built from. Leads the challenge in the brief review.</p><div class="adds"><b>Adds to the repo:</b> call notes, transcripts, org chart, evaluator intel</div></div>
+ </div>
+ <p class="note">Role definitions from Building Winning Pursuit Teams (Pursuit Excellence, 2026). Repo lines are a first cut to confirm.</p>
+
+ <h2>The extended team</h2>
+ <div class="grid g4">
+  <div class="card role"><h3>Capability workstream leads</h3><p>One named reviewer per section. They argue the brief, review the generated section and sign it off. They do not draft.</p><div class="adds"><b>Adds:</b> proof points, case studies, bios, accelerators, slides</div></div>
+  <div class="card role"><h3>Other extended roles</h3><p>Pursuit Manager, Partner Relationship Manager, SME leads. Unchanged; they join the brief review when their expertise bears on the story.</p><div class="adds"><b>Adds:</b> content from their own expertise</div></div>
+  <div class="card role"><h3>Red team reader <span class="tbc">Recruiting to confirm</span></h3><p>Reads the finished response cold, having seen none of it.</p><div class="adds"><b>Adds:</b> nothing. Staying out of the work is the point.</div></div>
+  <div class="card role"><h3>ISL</h3><p>Owns the process and the skills, coaches Pursuit Leads as orchestrators, signs the three gates.</p><div class="adds"><b>Adds:</b> the process, skills and coaching</div></div>
+ </div>
+</div>
+<div class="statement"><div class="wrap">
+ <h2>Every role builds the repo. Nobody writes sections.</h2>
+ <p>Each role adds what it holds to the pursuit's repo, then fills gaps wherever the brief or the draft comes up short.</p>
+ <div class="grid g3" style="margin-top:22px">
+  <div><h3>A thin repo produces a generic response.</h3><p>What goes into the project is what the response is built from.</p></div>
+  <div><h3>The Pursuit Lead orchestrates.</h3><p>They run the process and hold the story. The team owns the output, and the Accountable Executive signs off the whole.</p></div>
+  <div><h3>Your name is on what you review.</h3><p>Nothing ships that its reviewer has not read.</p></div>
+ </div>
+</div></div>
+<div class="wrap">
+ <h2>How it will feel: say this at the kickoff</h2>
+ <p class="sub">Tell people in advance what will be uncomfortable.</p>
+ <div class="grid g3 feel">
+  <div class="card"><h3>It moves fast at the start</h3><p>A full draft exists within days. You'll be asked to decide before you feel ready.</p></div>
+  <div class="card"><h3>You won't be writing</h3><p>Your value moves to the repo, the argument over the brief and catching what's wrong in the draft.</p></div>
+  <div class="card"><h3>The Pursuit Lead doesn't author</h3><p>What they run is the process. What they hold is the story.</p></div>
+  <div class="card"><h3>Disagreement comes early, on the record</h3><p>The brief review is recorded. Staying quiet and editing later isn't available.</p></div>
+  <div class="card"><h3>Your name is on what you review</h3><p>Reading generated copy critically is harder than it looks.</p></div>
+  <div class="card"><h3>More meetings than you expect</h3><p>Practice sessions fill the calendar. They're where the team agrees, so attendance is the work.</p></div>
+ </div>
+</div>
+</section>
+
+<!-- 04 -->
+<style>
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.ten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ten div{border-radius:10px;padding:14px;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.ten i{font-style:normal;font-size:24px;font-weight:800}
+.ten b{font-size:16px}.ten span{font-size:13px;opacity:.9;margin-top:auto}
+.ten .s{background:var(--navy);color:#fff}.ten .g{background:var(--blue);color:#fff}.ten .t{background:var(--cyan);color:#05262a}.ten .sh{background:var(--lime);color:#1d2400}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 0;align-items:center;font-size:14.5px}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:700px){.gates{grid-template-columns:1fr}}
+.gates div{border:1.5px solid var(--coral);border-radius:10px;padding:14px 16px}
+.gates b{color:var(--tbc-ink)}
+.days,.tl21{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px}
+.days i{font-style:normal;font-size:11.5px;color:var(--muted);text-align:center}
+.tl21{grid-template-rows:auto 26px;margin-top:4px}
+.tl21 .seg{grid-row:1;border-radius:6px;padding:12px;font-weight:700;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl21 .bld{background:var(--blue)}.tl21 .prc{background:var(--navy)}
+.tl21 .gm{grid-row:2;display:flex;justify-content:center;position:relative}
+.tl21 .gm::before{content:"";position:absolute;top:-4px;height:8px;left:50%;border-left:2px solid var(--coral)}
+.tl21 .gm span{flex:none;white-space:nowrap;margin-top:4px;position:relative;background:var(--coral);color:#2b0006;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 7px;line-height:1.5}
+.approve{border-left:0;background:var(--tbc-bg);color:var(--ink);border-radius:10px;padding:16px 20px;font-size:16px;margin:14px 0 4px}
+.approve strong{color:var(--tbc-ink)}
+@media(max-width:600px){.days i:nth-child(even){visibility:hidden}.tl21 .seg{font-size:12.5px;padding:10px 6px}}
+.always{background:var(--panel);border-radius:8px;padding:12px 16px;font-size:15px;margin-top:6px}
+</style>
+<section id="process">
+<div class="band b4"><div class="wrap"><span class="num">04</span><h2>The process at a glance</h2></div></div>
+<div class="wrap">
+ <h2>Ten steps, four phases, one skill behind each</h2>
+ <p class="sub">When you run a skill in Claude, it goes one step per reply and tells you the artifact it made, what changed and the next step.</p>
+ <div class="ten" role="list">
+  <div class="s" role="listitem"><i>1</i><b>Kickoff</b><span>pursuit-response</span></div>
+  <div class="s" role="listitem"><i>2</i><b>One repo</b><span>review-capture</span></div>
+  <div class="s" role="listitem"><i>3</i><b>Solution brief</b><span>solution-brief</span></div>
+  <div class="s" role="listitem"><i>4</i><b>Read and argue</b><span>review-capture</span></div>
+  <div class="g" role="listitem"><i>5</i><b>Generate</b><span>pursuit-response</span></div>
+  <div class="t" role="listitem"><i>6</i><b>Persona passes</b><span>evaluator-personas</span></div>
+  <div class="t" role="listitem"><i>7</i><b>Price</b><span>price-benchmarking</span></div>
+  <div class="t" role="listitem"><i>8</i><b>Score</b><span>pursuit-scoring</span></div>
+  <div class="sh" role="listitem"><i>9</i><b>Package</b><span>pursuit-response</span></div>
+  <div class="sh" role="listitem"><i>10</i><b>Orals</b><span>orals-working-session</span></div>
+ </div>
+ <div class="legend"><span class="ph s">Spec</span><span class="ph g">Generate</span><span class="ph t">Test</span><span class="ph sh">Ship</span><strong style="margin-left:6px">Three fixed points: research before writing, brief before response, personas before passes.</strong></div>
+
+ <h2>A representative timeline</h2>
+ <p class="sub">Build the response in four days, then give the calendar to the people. Sample days on a 21-day response window.</p>
+ <div class="days" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i></div>
+ <div class="tl21">
+  <div class="seg bld" style="grid-column:1/5">Build</div>
+  <div class="seg prc" style="grid-column:5/22">Orals practice: casting, storyboards, dry runs, murder boards</div>
+  <div class="gm" style="grid-column:2"><span>G1</span></div>
+  <div class="gm" style="grid-column:4"><span>G2</span></div>
+  <div class="gm" style="grid-column:20"><span>G3</span></div>
+ </div>
+ <div class="always"><strong>Running the whole time:</strong> daily cadence off the open-items list · evaluator personas re-run after every major revision</div>
+ <div class="gates">
+  <div><b>Day 2 · Gate 1</b><br><strong>Spec + canon</strong><br><span style="font-size:14.5px">Brief signed after the read-and-argue review, before anything is generated</span></div>
+  <div><b>Day 4 · Gate 2</b><br><strong>Readiness</strong><br><span style="font-size:14.5px">After the red team, before anything ships</span></div>
+  <div><b>Day 20 · Gate 3</b><br><strong>Dress rehearsal</strong><br><span style="font-size:14.5px">The full run, to time, before orals</span></div>
+ </div>
+ <div class="approve"><strong>Every gate needs Laura's approval.</strong> Laura Huff signs each gate as GTM lead for the practice. The team does not move to the next phase until she has signed: no generating before Gate 1, no shipping before Gate 2, no orals before Gate 3.</div>
+ <p class="note">Gate days are a sample for a 21-day window; the real dates are set on the calendar at kickoff. Pass criteria for each gate are still to be added.</p>
+ <div class="rule"><strong>Two meetings never get cut.</strong> The solution brief review happens before anything is generated, and the red team happens before anything ships.</div>
+
+ <h2>Nine meetings carry the process</h2>
+ <p class="sub">A meeting without its inputs gets moved. It does not get held anyway.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Meeting</th><th>When</th><th>In the room</th><th>Made with</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Kickoff</strong></td><td>Day 1</td><td>Four core roles and every capability lead</td><td>pursuit-response</td></tr>
+   <tr><td><strong>Deal Forge</strong></td><td>Early, larger deals</td><td><span class="tbc">To confirm</span></td><td><span class="tbc">To confirm</span></td></tr>
+   <tr><td><strong>Solution brief review · Gate 1</strong></td><td>Days 1–4, before generating</td><td>Core roles and capability leads. Recorded.</td><td>solution-brief, review-capture</td></tr>
+   <tr><td><strong>Daily cadence</strong></td><td>Every working day</td><td>Pursuit Lead and open-item owners</td><td>Open-items list</td></tr>
+   <tr><td><strong>Capability sign-offs</strong></td><td>Days 1–4</td><td>Pursuit Lead and each capability lead</td><td>pursuit-response, evaluator-personas</td></tr>
+   <tr><td><strong>Deal review</strong></td><td>Once commercials are done</td><td>Pursuit Lead runs it; Accountable Executive joins</td><td>price-benchmarking</td></tr>
+   <tr><td><strong>Red team · Gate 2</strong></td><td>Days 1–4, before shipping</td><td>A cold reader plus the Pursuit Lead</td><td>pursuit-scoring, pursuit-response</td></tr>
+   <tr><td><strong>Orals practice</strong></td><td>Days 5–21, repeated</td><td>The cast</td><td>orals-working-session</td></tr>
+   <tr><td><strong>Dress rehearsal · Gate 3</strong></td><td>Before orals</td><td>The cast and readers playing the panel</td><td>orals-working-session</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<!-- 05 -->
+<style>
+.stage{border-top:1px solid var(--line);padding-top:8px;margin-top:40px}
+.stage h2{margin-top:24px}
+.when{font-size:15px;color:var(--muted);margin:0 0 16px}
+.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.bl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bl{grid-template-columns:1fr}}
+.col h4{margin:0 0 10px;font-size:14px;font-weight:800;padding:6px 10px;border-radius:6px;display:inline-block}
+.col.br h4{background:var(--blue);color:#fff}.col.lv h4{background:var(--navy);color:#fff}
+.col.x h4{background:none;padding:0;color:var(--hed);font-size:16px}
+.check{list-style:none;padding:0}
+.check li{margin:0 0 4px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:5px 0;font-size:15.5px;min-height:32px}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.ckhint{font-size:13.5px;color:var(--muted);margin:-4px 0 8px}
+.ckcount{font-size:13.5px;font-weight:700;color:var(--link);margin:8px 0 0}
+.subsec{margin-top:28px;padding:22px;border-radius:12px;border:1.5px solid var(--line)}
+.subhead{font-size:clamp(20px,2.2vw,24px);margin-bottom:8px}
+.hubflow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:h}
+@media(max-width:900px){.hubflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hubflow{grid-template-columns:1fr}}
+.hubflow li{margin:0;background:var(--panel);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.hubflow li::before{counter-increment:h;content:counter(h);font-size:24px;font-weight:800;color:var(--link);line-height:1}
+.hubflow li.hl{background:var(--blue);color:#fff}.hubflow li.hl::before{color:#fff}.hubflow li.hl span{color:#fff}
+.hubflow b{font-size:16px}.hubflow span{color:var(--muted);font-size:14.5px}
+.runwhen{font-size:14.5px;background:var(--bg);border-radius:6px;padding:8px 10px;margin:4px 0 10px}
+.runwhen b{color:var(--link)}
+.made{font-size:14px;color:var(--muted);margin-top:12px}
+.made b{color:var(--ink)}
+.secs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.secs div{background:var(--panel);border-radius:10px;padding:14px}
+.secs i{font-style:normal;color:var(--link);font-weight:800;font-size:20px;margin-right:6px}
+.secs b{font-size:15.5px}.secs p{font-size:14.5px;margin:6px 0 0;color:var(--muted)}
+.hour{display:flex;gap:4px;margin:6px 0 16px}
+.hour div{border-radius:6px;padding:12px;font-weight:700;font-size:14.5px;color:#fff}
+.chev{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.chev span{background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px}
+.chev span.hl{background:var(--coral);color:#2b0006}
+.lead{display:grid;gap:8px}
+.lead div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;background:var(--panel);border-radius:8px;padding:12px 14px;font-size:15px}
+@media(max-width:600px){.lead div{grid-template-columns:1fr}}
+</style>
+<section id="stages">
+<div class="band b5"><div class="wrap"><span class="num">05</span><h2>Stage by stage</h2></div></div>
+<div class="wrap">
+
+ <div class="stage" id="kickoff">
+  <h2>Kickoff: set expectations before any work starts</h2>
+  <p class="when">Day 1 · 30 minutes to an hour · The four core roles and every capability workstream lead</p>
+  <div class="bl">
+   <div class="card col br"><h4>Bring</h4><p class="ckhint">Check items off as you prepare.</p><ul class="check" data-list="kickoff-bring"><li><label><input type="checkbox"><span>The RFP and every addendum, read by everyone</span></label></li><li><label><input type="checkbox"><span>Deal strategy as it stands</span></label></li><li><label><input type="checkbox"><span>Role roster, a name against each core role</span></label></li><li><label><input type="checkbox"><span>Expectations one-pager</span></label></li><li><label><input type="checkbox"><span>Draft calendar with every session on it</span></label></li><li><label><input type="checkbox"><span>RFP requirements list: documents, forms, page limits, questions, deadlines</span></label></li><li><label><input type="checkbox"><span>The pursuit repo, open and empty</span></label></li></ul><p class="ckcount" aria-live="polite"></p></div>
+   <div class="card col lv"><h4>Leave with</h4><ul><li>Role roster, confirmed</li><li>Calendar, accepted by everyone</li><li>Requirements list, checked against the RFP</li><li>Open-items list, started</li><li>Content assignments: who adds what to the repo, by when</li><li>Response format decided: microsite or deck</li></ul></div>
+   <div class="out col x"><h4>It worked when…</h4><ul><li>Every role has a name</li><li>Everyone has accepted the calendar</li><li>Nobody expects to write a section</li><li>Everyone knows what they owe the repo</li></ul></div>
+  </div>
+  <p class="made"><b>Made with:</b> pursuit-response</p>
+ <div class="subsec" id="format">
+  <h3 class="subhead">Kickoff decision: microsite or deck?</h3>
+  <p class="when">Decide the response format at kickoff, so the template, the build and the edit loop are set before anything is generated. <strong>Most responses today are microsites.</strong> Choose a deck when the RFP asks for one or the client works that way.</p>
+  <div class="grid g2">
+   <div class="card col br"><h4>Microsite (HTML) · the usual choice</h4><ul><li>One link with navigation, sized for a long response</li><li>Richer design and interactivity for evaluators</li><li>Needs a defined way for the team to edit and comment in place</li><li>Needs a defined way to fold those edits back into each round</li></ul></div>
+   <div class="card col lv"><h4>PowerPoint deck</h4><ul><li>Built on the Slalom template, so brand is handled</li><li>Team comments and edits in PowerPoint they already know</li><li>Laura's dated-fix-file loop works as written</li><li>Exports to PDF when the RFP asks for it</li></ul></div>
+  </div>
+  <div class="out warn" style="margin-top:14px"><strong>Still to define</strong> <span class="tbc">To confirm</span><br>When each format is the right call, microsite best practices (structure, brand, hosting, sharing), and how microsite edits are captured and folded back in.</div>
+ </div>
+ </div>
+
+ <div class="stage" id="repo">
+  <h2>Context hub: everyone adds what they hold</h2>
+  <p class="when">The team adds its content to the pursuit's context hub in the Client Management SharePoint site. The Pursuit Lead then brings it into Claude and has it catalogued in the pursuit's project.</p>
+  <ol class="hubflow">
+   <li><b>Team adds to the context hub</b><span>Every role drops its content into the pursuit folder in Client Management SharePoint. Rough is fine.</span></li>
+   <li class="hl"><b>Pursuit Lead uploads to Claude</b><span>The Pursuit Lead (orchestrator) takes everything in the hub and uploads it into the pursuit's Claude project.</span></li>
+   <li><b>Claude catalogues it</b><span>Each file is summarized and rated for reuse, and gaps are flagged: what arrived and what is missing.</span></li>
+   <li><b>Catalogue goes to the brief review</b><span>The team sees exactly what the brief and response will be built from.</span></li>
+  </ol>
+  <h3 style="margin:22px 0 10px">What each role adds to the hub</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Role</th><th>Adds to the context hub</th></tr></thead>
+   <tbody>
+    <tr><td><strong>Pursuit Lead</strong></td><td>Assigns who adds what by when; adds deal strategy, win themes, competitor intel</td></tr>
+    <tr><td><strong>Sales Solution Lead</strong></td><td>Prior solutions, architecture, estimates, the staffing plan</td></tr>
+    <tr><td><strong>Accountable Executive</strong></td><td>Prior SOWs, commercial history, executive relationships</td></tr>
+    <tr><td><strong>Relationship Lead</strong></td><td>Call notes, transcripts, org chart, what is known about each evaluator</td></tr>
+    <tr><td><strong>Capability leads</strong></td><td>Proof points, case studies, bios, accelerators, slides; fill gaps where the draft is thin</td></tr>
+   </tbody></table></div>
+  <div class="out" style="margin-top:14px"><strong>Output: source catalogue.</strong> Built in the pursuit's Claude project from everything uploaded out of the hub. When the team adds more to the hub later, the Pursuit Lead uploads the new files and re-runs the catalogue.</div>
+  <p class="made"><b>Made with:</b> review-capture · Rule: client and pricing data stay inside Slalom systems</p>
+ </div>
+
+ <div class="stage" id="dealforge">
+  <h2>Deal Forge <span class="tbc">To confirm</span></h2>
+  <p class="when">Early, usually on larger deals, before the brief is written.</p>
+  <div class="grid g2">
+   <div class="card"><h3 style="color:var(--hed)">What Laura's draft says today</h3><ul><li><strong>Bring:</strong> the opportunity as it stands</li><li><strong>Leave with:</strong> deal shape and commercial direction before the brief is written</li><li><strong>In the room:</strong> to be confirmed</li></ul></div>
+   <div class="out warn"><h3 style="color:var(--tbc-ink)">What training needs</h3><ul><li>What Deal Forge is and who runs it</li><li>Who attends, and how long it takes</li><li>Inputs, outputs and any template</li><li>How its output feeds the solution brief</li></ul></div>
+  </div>
+ </div>
+
+ <div class="stage" id="brief">
+  <h2>The solution brief is the spec</h2>
+  <p class="when">Keep it as tight as the team can. Laura's packet aims for one page; in practice a first brief can run several pages (one team's ran six) before it is reviewed and folded into the response.</p>
+  <h3 style="margin:4px 0 10px">How to create it</h3>
+  <ol class="hubflow">
+   <li><b>Run the solution-brief skill</b><span>In the pursuit's Claude project, ask Claude to run the solution-brief skill and produce the brief as a Word document.</span></li>
+   <li><b>Upload it to the context hub</b><span>Save the Word document to the pursuit folder in Client Management SharePoint.</span></li>
+   <li><b>Share it for comments</b><span>The team comments directly in the Word document before the brief review meeting.</span></li>
+   <li><b>Bring the comments to the review</b><span>The commented brief is the input to Read and argue.</span></li>
+  </ol>
+  <div class="prompt solo" style="margin:12px 0 18px"><p>Run the solution-brief skill for [CLIENT] using the files in this project and the staffing plan. Give me the brief as a Word document I can upload to the context hub for team comments.</p><button class="copy" type="button">Copy</button></div>
+  <h3 style="margin:4px 0 10px">The eight sections</h3>
+  <div class="secs">
+   <div><i>1</i><b>The one-line story</b><p>From and to, in the client's terms</p></div>
+   <div><i>2</i><b>Their situation, in their words</b><p>What it's like to live in their current state</p></div>
+   <div><i>3</i><b>Win themes, five at most</b><p>Claim, why Slalom, and the proof</p></div>
+   <div><i>4</i><b>How value gets measured</b><p>In their units: labs, trucks, tickets, hours</p></div>
+   <div><i>5</i><b>Commercial guardrails</b><p>What we will not promise</p></div>
+   <div><i>6</i><b>Banned words</b><p>Transformational, holistic, seamless…</p></div>
+   <div><i>7</i><b>Proof points</b><p>Each with its client-name approval status</p></div>
+   <div><i>8</i><b>Open calls</b><p>ARGUE-THIS lines: position, alternative, who, by when</p></div>
+  </div>
+  <div class="rule"><strong>Rules:</strong> quote the client · team, timeline and scope come from the staffing plan only · every number has proof or a [TBV] tag with an owner and date · every open call carries a position · draft with gaps marked</div>
+  <p class="made"><b>Made with:</b> solution-brief</p>
+ </div>
+
+ <div class="stage" id="review">
+  <h2>Read and argue: the solution brief review</h2>
+  <p class="when">One hour, recorded. Surfacing the fight while changing course costs one page.</p>
+  <div class="hour"><div style="flex:3;background:var(--blue)">15–20 min · read in silence and comment</div><div style="flex:7;background:var(--navy)">40–45 min · argue premise, scope and price</div></div>
+  <div class="grid g4">
+   <div class="card"><h3 style="color:var(--hed)">Every comment</h3><p>One table: author, sentence, comment, what it changes, owner, status</p></div>
+   <div class="card"><h3 style="color:var(--hed)">What the transcript added</h3><p>Decisions, new facts and reversals, with who said each</p></div>
+   <div class="card"><h3 style="color:var(--hed)">Settled</h3><p>Positions the room agreed, stated as the next brief will state them</p></div>
+   <div class="card"><h3 style="color:var(--hed)">Owed</h3><p>Every open item with a named person and a date</p></div>
+  </div>
+  <p style="margin-top:14px">The capture records disagreement as disagreement. The synthesis picks a winner and gives the reason.</p>
+  <h3 style="margin:22px 0 10px">After the session: build brief v2 for Gate 1</h3>
+  <ol class="hubflow">
+   <li><b>Upload the transcript to the context hub</b><span>Save the session recording's transcript, and the commented brief, to the pursuit folder in Client Management SharePoint.</span></li>
+   <li class="hl"><b>Pursuit Lead uploads to Claude</b><span>Bring the transcript and commented brief into the pursuit's Claude project, beside brief v1.</span></li>
+   <li><b>Run the solution-brief skill again</b><span>From brief v1, the team's comments and the transcript, Claude builds solution brief v2.</span></li>
+   <li><b>Laura signs Gate 1</b><span>Brief v2 goes to Laura for sign-off. Nothing is generated until she signs.</span></li>
+  </ol>
+  <div class="prompt solo" style="margin:12px 0 4px"><p>Run the solution-brief skill again to build version 2 of the [CLIENT] solution brief. Start from brief v1 and fold in the team's comments and the transcript from the solution brief review. Show me what changed and list anything still open.</p><button class="copy" type="button">Copy</button></div>
+  <p class="made"><b>Made with:</b> solution-brief, review-capture</p>
+ </div>
+
+ <div class="stage" id="generate">
+  <h2>Generate the response, then fix in rounds</h2>
+  <p class="when">Built from the signed brief, review capture, RFP, staffing plan and repo.</p>
+  <div class="grid g2">
+   <div class="card"><h3 style="color:var(--hed)">Generation rules</h3><ul><li>Content and design together, in the Slalom template</li><li>The RFP's structure, order, headings and file names</li><li>Answer every question where a scorer will look for it</li><li>Full client copy; an absent expert's section is generated and marked for their review</li><li>Pending facts tagged [TBV] with owner and date</li><li>Nothing about the client's systems they didn't tell us</li><li>Unapproved client names anonymized</li></ul></div>
+   <div class="grid" style="gap:14px">
+    <div class="out"><h3 style="color:var(--hed)">Fix loop in a deck or Word</h3><p style="margin:0">Team comments in the file. Each round's fixes land as a new dated file beside the team's copy, never over it, with a change log: section, what changed, which comment it answers.</p></div>
+    <div class="out warn"><h3 style="color:var(--tbc-ink)">Fix loop in a microsite</h3><p style="margin:0">How the team edits or comments in place, and how edits fold back into the next round, still needs defining.</p></div>
+   </div>
+  </div>
+  <p class="made"><b>Praise freezes:</b> when a reviewer says a section landed, nobody touches it again unless asked. · <b>Made with:</b> pursuit-response</p>
+ </div>
+
+ <div class="stage" id="test">
+  <h2>Test the draft three ways</h2>
+  <p class="when">Each test answers a different question, and each has its moment in the run.</p>
+  <h3 style="margin:4px 0 10px">When each test runs</h3>
+  <ol class="hubflow">
+   <li><b>Planning staffing and price</b><span>Price benchmarking checks the fee while the staffing plan and pricing tool are being built.</span></li>
+   <li><b>Generating the first draft</b><span>Persona passes run as the draft is generated, read by the client's actual evaluators who care about the solution.</span></li>
+   <li><b>Right after the draft</b><span>Score it against the evaluation criteria taken directly from the RFP. Price benchmarking is a reference for the generated pricing.</span></li>
+   <li><b>Strengthen and re-score</b><span>Use the scores to show where the pursuit is weak, work with the team to strengthen those areas, fold in the feedback and score again.</span></li>
+  </ol>
+  <div class="grid g3" style="margin-top:18px">
+   <div class="card"><span class="ph t">What is missing?</span><h3 style="margin-top:10px">Persona passes</h3><p class="runwhen"><b>Run:</b> as the first draft is generated, then after every major revision</p><ul><li>One card per client evaluator who will review the response and cares about the solution: 4–6 cards, always procurement and the skeptic</li><li>Built from the RFP, the org chart and what the Relationship Lead knows about the real people</li><li>Each card: who they are, what they're miserable about, afraid of, what scores, the phrase that loses them</li><li>Fixes cost sentences and never add scope</li></ul><p class="made"><b>Made with:</b> evaluator-personas</p></div>
+   <div class="card"><span class="ph t">What does it cost in points?</span><h3 style="margin-top:10px">Scoring</h3><p class="runwhen"><b>Run:</b> after the draft is generated, and again after each round of fixes</p><ul><li>Criteria digested directly from the RFP, never imagined</li><li>0 · The compliance screen</li><li>1 · Against their questions</li><li>2 · Like their matrix</li><li>3 · Against the competition</li><li>4 · Evaluator math: dates, numbers, seats</li><li>Weak areas become the team's to-do list, ordered by points per effort</li></ul><p class="made"><b>Made with:</b> pursuit-scoring</p></div>
+   <div class="card"><span class="ph t">Will the number hold?</span><h3 style="margin-top:10px">Price benchmarking</h3><p class="runwhen"><b>Run:</b> while planning staffing and the pricing tool, then as a reference when the response is generated</p><ul><li>Same scope priced as boutique, Big Four and offshore firms would bid</li><li>Show the range and the low end</li><li>Apply the AI adjustment competitors pass through</li><li>Don't assume a Big Four premium</li></ul><p class="made"><b>Made with:</b> price-benchmarking</p></div>
+  </div>
+  <p class="note">Teams usually skip scores 3 and 4, which is why they're in the process.</p>
+ </div>
+
+ <div class="stage" id="dealreview">
+  <h2>Deal review: approve the commercials <span class="tbc">Template and example to add</span></h2>
+  <p class="when">Once commercials are done · Pursuit Lead runs it, Accountable Executive joins</p>
+  <div class="bl">
+   <div class="card col br"><h4>Bring</h4><ul><li>The fee and the pricing tool</li><li>Staffing plan</li><li>Price benchmark grid: range and low end against the field</li></ul></div>
+   <div class="card col lv"><h4>Leave with</h4><ul><li>Approved commercials the response can state</li><li>Commercial guardrails, confirmed or changed</li></ul></div>
+   <div class="out warn col x"><h4 style="color:var(--tbc-ink)">Training needs</h4><ul><li>The deal review template people complete</li><li>A worked example of a completed one</li><li>Where the template lives and who reviews it</li></ul></div>
+  </div>
+  <p class="made"><b>Made with:</b> price-benchmarking</p>
+ </div>
+
+ <div class="stage" id="redteam">
+  <h2>Red team and package <span class="tbc">Red team recruiting to confirm</span></h2>
+  <p class="when">Before anything ships · A cold reader plus the Pursuit Lead · Gate 2</p>
+  <div class="bl">
+   <div class="card col br"><h4>Bring</h4><ul><li>The signed-off response</li><li>Scorecard: the compliance screen and four scores</li><li>The RFP's evaluation criteria</li></ul></div>
+   <div class="card col lv"><h4>Leave with</h4><ul><li>Punch list, worked to zero</li><li>Re-score showing what moved</li><li>The submission package: exactly the documents the RFP names</li><li>The short list of what people still owe before the deadline</li></ul></div>
+   <div class="out col x"><h4>Packaging checks</h4><ul><li>Every [TBV] and bracket resolved or listed as owed</li><li>Notes-to-self and pasted RFP text removed</li><li>Company facts match across files</li><li>Every date checked against today</li><li>PDF only if the RFP asks</li></ul></div>
+  </div>
+  <p class="made"><b>Made with:</b> pursuit-scoring, pursuit-response</p>
+ </div>
+
+ <div class="stage" id="orals">
+  <h2>Orals: where the team buys in</h2>
+  <p class="when">Practice runs days 5–21. Every evaluator should find their person across the table.</p>
+  <div class="chev"><span>Casting</span><span>Storyboards</span><span>Dry runs</span><span>Murder boards</span><span class="hl">Dress rehearsal</span><span>Polish</span></div>
+  <div class="grid g2">
+   <div><h3 style="color:var(--hed);margin-bottom:10px">Who leads in the room <span class="tbc">Working assumption</span></h3>
+    <div class="lead">
+     <div><strong>Accountable Executive and Relationship Lead</strong><span>Open the session with the client</span></div>
+     <div><strong>Sales Solution Lead and capability leads</strong><span>Present the solution sections in their own expertise</span></div>
+     <div><strong>Pursuit Lead (orchestrator)</strong><span>Facilitates the process, runs timing, keeps people on the agenda</span></div>
+    </div></div>
+   <div class="out warn"><h3 style="color:var(--tbc-ink)">Still to define for training</h3><ul><li>How many sessions, and how they're spaced</li><li>What each session focuses on, from agenda to dress rehearsal</li><li>How dry-run feedback is captured and folded in</li><li>Time per topic, in practice and in the room</li><li>Deck or microsite for orals</li><li>Templates: agenda, casting sheet, time plan, feedback capture</li></ul></div>
+  </div>
+  <p class="made"><b>Deck rules:</b> one slide per client topic, in their order and words; its own persona pass; every date checked. · <b>Made with:</b> orals-working-session</p>
+ </div>
+</div>
+</section>
+
+<!-- 06 -->
+<section id="gates">
+<div class="band b1"><div class="wrap"><span class="num">06</span><h2>Gates and governance</h2></div></div>
+<div class="wrap">
+ <h2>Three gates every accelerated pursuit passes <span class="tbc">To confirm</span></h2>
+ <p class="sub">Laura signs each one as GTM lead for the practice.</p>
+ <div class="grid g3">
+  <div class="card"><span class="n">1</span><h3>Spec + canon</h3><p>Brief signed, before anything is generated</p><p style="color:var(--tbc-ink)"><strong>Pass criteria:</strong> to be added</p></div>
+  <div class="card"><span class="n">2</span><h3>Readiness</h3><p>After red team, before anything ships</p><p style="color:var(--tbc-ink)"><strong>Pass criteria:</strong> to be added</p></div>
+  <div class="card"><span class="n">3</span><h3>Dress rehearsal</h3><p>Before orals</p><p style="color:var(--tbc-ink)"><strong>Pass criteria:</strong> to be added</p></div>
+ </div>
+ <div class="out warn" style="margin-top:14px"><p><strong>Gate status:</strong> Laura's draft says a weekday morning digest reports where each pursuit stands against the gates.</p><p style="margin:0">To confirm: what the digest is, who receives it, how people get access, and what a team must do to appear in it. "Canon" in Gate 1 also needs defining.</p></div>
+
+ <h2>House rules</h2>
+ <div class="grid g3">
+  <div class="card"><h3 style="color:var(--hed)">How we write</h3><ul><li>Lean, direct, full sentences, written to win</li><li>No fragment chains or lists of three for rhythm</li><li>Honor the brief's banned words</li><li>Three coined terms at most per document</li></ul></div>
+  <div class="card"><h3 style="color:var(--hed)">How we handle facts</h3><ul><li>Never invent a figure: real proof or a [TBV] tag</li><li>Owners are people with names</li><li>Client and pricing data stay inside Slalom systems</li><li>Rate cards and client data never go into external tools</li></ul></div>
+  <div class="card"><h3 style="color:var(--hed)">How we position</h3><ul><li>Answer buy-versus-build before the client asks</li><li>Say plainly where an agentic approach is a real differentiator</li><li>Slalom is 4x AWS Generative AI Consulting Partner of the Year; use it where relevant</li></ul></div>
+ </div>
+
+ <h2>When the situation is different</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Situation</th><th>What changes</th></tr></thead>
+  <tbody>
+   <tr><td><strong>RFI</strong></td><td>One row per question in a tracker, each with an owner. No SOW and no fee.</td></tr>
+   <tr><td><strong>Proactive proposal</strong></td><td>No RFP to mirror. The brief shrinks to story, scope and commercial shape, and argues against buying a product or doing nothing.</td></tr>
+   <tr><td><strong>Short fuse</strong></td><td>Brief review on day one. Price is settled in the daily. The red team still happens.</td></tr>
+  </tbody></table></div>
+</div>
+</section>
+
+<!-- 07 -->
+<style>
+.prompts{display:grid;gap:10px;counter-reset:p}
+.prompt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:12px 14px}
+.prompt::before{counter-increment:p;content:counter(p);width:36px;height:36px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.prompt p{margin:0;font-size:15px}
+.prompt.solo{grid-template-columns:minmax(0,1fr) auto}.prompt.solo::before{display:none}
+.copy{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--link);cursor:pointer}
+@media(max-width:600px){.prompt{grid-template-columns:36px minmax(0,1fr)}.prompt .copy{grid-column:2;justify-self:start}}
+@media(max-width:600px){.prompt.solo{grid-template-columns:1fr}.prompt.solo .copy{grid-column:1}}
+.redir{background:var(--navy);color:#fff;border-radius:10px;padding:18px 20px;margin-top:14px}
+.redir h3{color:#fff;margin-bottom:10px}.redir ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+@media(max-width:700px){.redir ul{grid-template-columns:1fr}}
+.res td:first-child{width:30%}
+footer{margin-top:72px;background:var(--navy);color:#fff;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+footer svg{width:80px;color:#fff}
+</style>
+<section id="practice">
+<div class="band b2"><div class="wrap"><span class="num">07</span><h2>Practice and resources</h2></div></div>
+<div class="wrap">
+ <h2>Training modules <span class="tbc">Format and audience to confirm</span></h2>
+ <p class="sub">A first cut. Audience, length and format are still open.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>#</th><th>Module</th><th>Learner can</th><th>Exercise</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td><strong>Why spec first</strong></td><td>Explain the four phases and the lock-the-brief rule</td><td>Compare a section-by-section response with one generated from a brief</td></tr>
+   <tr><td>2</td><td><strong>Set up and kickoff</strong></td><td>Get set up, then set roles and expectations</td><td>Role-play a kickoff with a Pursuit Lead who expects to own the proposal</td></tr>
+   <tr><td>3</td><td><strong>Write the brief</strong></td><td>Produce a one-page brief from an RFP and staffing plan</td><td>Run the practice prompts on a sample RFP</td></tr>
+   <tr><td>4</td><td><strong>Read and argue</strong></td><td>Run the review hour and capture settled and owed</td><td>Review a seeded brief with planted conflicts</td></tr>
+   <tr><td>5</td><td><strong>Generate and fix</strong></td><td>Generate in the RFP's structure; manage fix rounds</td><td>Generate two sections and return a change log</td></tr>
+   <tr><td>6</td><td><strong>Test</strong></td><td>Build personas, run a pass, read a scorecard and price grid</td><td>Score a draft with a failed screen and a dead date</td></tr>
+   <tr><td>7</td><td><strong>Package and orals</strong></td><td>Assemble the documents; build slides to a client agenda</td><td>Close every open item on a sample package</td></tr>
+   <tr><td>8</td><td><strong>Pursuit Lead track</strong></td><td>Run all ten steps on a live pursuit with coaching</td><td>Shadow one pursuit, then drive one</td></tr>
+  </tbody></table></div>
+
+ <h2>Practice prompts: the solution brief, one step at a time</h2>
+ <p class="sub">Run in one chat per pursuit, with the RFP and staffing plan attached.</p>
+ <div class="prompts">
+  <div class="prompt"><p>Build the solution brief for [CLIENT] from the attached RFP, notes and transcripts. One page, the eight sections. Quote their language. Team and timeline come from the staffing plan only. Mark gaps and draft anyway.</p><button class="copy" type="button">Copy</button></div>
+  <div class="prompt"><p>Did we miss anything? Audit the brief against each source: what is in the source and missing from the brief, and whether it belongs.</p><button class="copy" type="button">Copy</button></div>
+  <div class="prompt"><p>Read it as a skeptical [ROLE] who is unhappy with [THEIR CURRENT STATE]. What is missing? Comment-able rows, sentence-sized fixes.</p><button class="copy" type="button">Copy</button></div>
+  <div class="prompt"><p>Fold in [LIST]. Show me exactly what changed.</p><button class="copy" type="button">Copy</button></div>
+  <div class="prompt"><p>List every [TBV] and every open call with its owner and date. Which ones block generation?</p><button class="copy" type="button">Copy</button></div>
+ </div>
+ <div class="redir"><h3>Redirects to have ready</h3><ul><li>"[SECTION] landed. Stop touching it."</li><li>"That is our language. Quote theirs."</li><li>"Six themes. Decide."</li><li>"That is from you, not the plan. Cut it or make it an open call."</li></ul></div>
+
+ <h2>Resources</h2>
+ <div class="scroll"><table class="stack res">
+  <thead><tr><th>Resource</th><th>Where</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Process source</strong></td><td><a href="https://claude.ai/artifact/D8UoiYUWJAhxpTUHB6tqeQ">Spec-Driven RFP Delivery (Laura Huff, draft of 2 December 2026)</a></td></tr>
+   <tr><td><strong>Slalom PowerPoint template</strong></td><td><a href="https://twodegrees1.sharepoint.com/teams/marketing/Slalom%20%20Build%20Powerpoint%20template/Forms/AllItems.aspx">Slalom Build PowerPoint template library (Marketing SharePoint)</a></td></tr>
+   <tr><td><strong>Open questions log</strong></td><td><a href="https://claude.ai/artifact/LGi2cTu89ZkTpfy681HYc6">Spec-Driven RFP Training: Open Questions</a></td></tr>
+   <tr><td><strong>Pursuit roles</strong></td><td>Building Winning Pursuit Teams (Pursuit Excellence, 2026) <span class="tbc">Link to add</span></td></tr>
+   <tr><td><strong>Skills</strong></td><td>solution-brief and pursuit-scoring available; five more to share <span class="tbc">Access to confirm</span></td></tr>
+  </tbody></table></div>
+
+ <h2>Open items before this training is final</h2>
+ <p class="sub">Tracked in the <a href="https://claude.ai/artifact/LGi2cTu89ZkTpfy681HYc6">open questions log</a>, each with an owner and status.</p>
+ <div class="grid g3">
+  <div class="out warn"><h3 style="color:var(--tbc-ink)">Process gaps</h3><ul><li>What Deal Forge is and who runs it</li><li>Gate pass criteria and what "canon" contains</li><li>The weekday digest: what it is and how to access it</li><li>Which timeline is current; the submission day</li></ul></div>
+  <div class="out warn"><h3 style="color:var(--tbc-ink)">Setup and access</h3><ul><li>How people get Claude access</li><li>How people get the five missing skills</li><li>Deck vs microsite recommendation</li><li>Microsite build and edit-loop best practices</li></ul></div>
+  <div class="out warn"><h3 style="color:var(--tbc-ink)">Templates and examples</h3><ul><li>Deal review template and a worked example</li><li>Casting sheet, punch list, expectations one-pager</li><li>Orals session templates</li><li>How to recruit the red team reader</li></ul></div>
+ </div>
+</div>
+</section>
+
+<footer><div class="wrap">
+ <svg viewBox="0 0 216 56.1" role="img" aria-label="Slalom"><use href="#"/></svg>
+ <span>© 2026 Slalom. All Rights Reserved. Proprietary and Confidential. Draft for training development.</span>
+</div></footer>
+</main>
+
+<script>
+{
+ const logo=document.querySelector('.logo g');
+ const f=document.querySelector('footer svg');
+ if(logo&&f){f.innerHTML='';f.appendChild(logo.cloneNode(true));}
+ for(const b of document.querySelectorAll('.copy')){
+  b.addEventListener('click',async()=>{
+   const t=b.previousElementSibling.textContent;
+   try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
+   setTimeout(()=>{b.textContent='Copy'},1800);
+  });
+ }
+ const links=[...document.querySelectorAll('.nav a')];
+ const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',j===i));}}},{rootMargin:'-30% 0px -65% 0px'});
+ secs.forEach(x=>x&&io.observe(x));
+
+ for(const ul of document.querySelectorAll('.check[data-list]')){
+  const key='rfp-check-'+ul.dataset.list;
+  const boxes=[...ul.querySelectorAll('input')];
+  const out=ul.nextElementSibling;
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){saved=[];}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];});
+  const upd=()=>{const n=boxes.filter(b=>b.checked).length;if(out)out.textContent=n+' of '+boxes.length+' ready';
+   try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)));}catch(e){}};
+  boxes.forEach(b=>b.addEventListener('change',upd));upd();
+ }
+ // comment buttons: shown only when the comments capability is available
+ const heads=[...document.querySelectorAll('main .wrap > h2, main .stage > h2, main .subhead')];
+ const btns=heads.map(h=>{const b=document.createElement('button');b.type='button';b.className='cbtn';b.textContent='Comment';b.hidden=true;b.setAttribute('aria-label','Comment on '+h.firstChild.textContent.trim());h.appendChild(b);return b;});
+ document.querySelectorAll('.stage').forEach(st=>st.setAttribute('data-comment-target',''));
+ (async()=>{
+  let c=null;
+  try{c=window.claude&&await window.claude.use('comments');}catch(e){c=null;}
+  if(!c)return;
+  btns.forEach((b,i)=>{
+   b.hidden=false;
+   b.addEventListener('click',async()=>{
+    const h=heads[i];const target=h.closest('.subsec')||h.closest('.stage')||h;
+    try{const r=await c.openComposer({element:target});if(!r.opened){b.textContent='Close the open comment first';setTimeout(()=>b.textContent='Comment',2000);}}
+    catch(e){b.textContent='Comments unavailable';b.disabled=true;}
+   });
+  });
+ })();
+}
+</script>
+</body>
+</html>

@@ -102,6 +102,10 @@ You may find a zero-byte `<skill-name>.skill` file inside an archive. It is an e
 
 These skills handle client and pricing information. Every one of them says to keep client and pricing data inside firm systems and out of external tools and search queries. This brain repo is private, but confirm your firm's policy before storing client-confidential material in a personal GitHub account. Where policy requires it, use an organization-owned private repo or keep pursuit files in the firm's approved location and store only the skills here.
 
+## Learn the process
+
+[Step 7: Running a pursuit with the skills](07-pursuit-process.md) explains the ten steps, roles, meetings and gates behind these skills. The firm's full training microsite is in `pursuit-training/`. Read it before your first pursuit.
+
 ## Using the sequence
 
 Start a pursuit with a prompt like:
