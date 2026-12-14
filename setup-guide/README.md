@@ -20,7 +20,7 @@ This guide walks you through building a personal knowledge base and activity log
 ## Steps
 
 1. [Create your repository](01-create-repo.md)
-2. [Connect Claude to it](02-connect-claude.md)
+2. [Connect GitHub to Claude](02-connect-claude.md)
 3. [Make it yours](03-customize.md)
 4. [Daily and weekly workflow](04-daily-workflow.md)
 5. [Troubleshooting and FAQ](05-troubleshooting.md)

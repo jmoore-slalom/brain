@@ -19,7 +19,9 @@ tags: [guide]
 
 ## Claude cannot push to GitHub
 
-- Check that the GitHub connection has **write** access to this repo.
+- Check that the GitHub connection has **write** access to this repo. When adding the repo to a session, ask for push access explicitly.
+- If GitHub shows as disconnected or expired, reconnect it at <https://claude.ai/customize/connectors/integration-github>.
+- Confirm the Claude GitHub App is installed and that `brain` is in its selected repositories (GitHub **Settings**, **Applications**).
 - In a terminal, run `gh auth status` or check your Git credentials. An invalid or expired token is the usual cause.
 - Fallback: let Claude commit locally and push yourself with `git push`.
 
