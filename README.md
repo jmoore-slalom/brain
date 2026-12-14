@@ -42,6 +42,10 @@ Skills live in `.claude/skills/` and are picked up automatically when Claude Cod
 | `weekly-review` | Review the week, roll up open items, plan the next |
 | `search-brain` | Find and synthesize what you already know on a topic |
 
+### RFP and pursuit skills
+
+`brief-to-lovable` orchestrates the post-brief pursuit sequence, from research to submission package. More pursuit skills are being added; see `setup-guide/06-rfp-skills.md` for the list and install status.
+
 ## Using it with Claude
 
 Open this repo in Claude Code (or any Claude session with the repo attached) and say things like "log today: finished the proposal, call with Dana moved to Thursday" or "run my weekly review". `CLAUDE.md` tells Claude how this brain is organized.

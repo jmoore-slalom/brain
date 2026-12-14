@@ -28,6 +28,7 @@ This guide walks you through building a personal knowledge base and activity log
 3. [Make it yours](03-customize.md)
 4. [Daily and weekly workflow](04-daily-workflow.md)
 5. [Troubleshooting and FAQ](05-troubleshooting.md)
+6. [RFP and pursuit skills](06-rfp-skills.md)
 
 ## How it fits together
 
