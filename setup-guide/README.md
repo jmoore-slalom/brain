@@ -17,6 +17,10 @@ This guide walks you through building a personal knowledge base and activity log
 - Reusable Claude skills (capture, daily note, meeting notes, project setup, inbox filing, weekly review, search)
 - A full history of everything you have ever recorded, through Git
 
+## Fastest route
+
+[Fast path: build the whole brain with Claude](00-build-with-claude.md). It lists the exact sequence and prompts used to create this repo, so Claude does most of the work. The numbered steps below are the same process in more detail and also work as a manual route.
+
 ## Steps
 
 1. [Create your repository](01-create-repo.md)
