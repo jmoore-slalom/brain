@@ -16,6 +16,7 @@ jobs:
           while IFS= read -r f; do
             case "$f" in
               ./README.md|./CLAUDE.md|./templates/*|./.claude/*|./.github/*) continue ;;
+              ./setup-guide/*) continue ;;
             esac
             if [ "$(head -n1 "$f")" != "---" ]; then
               echo "Missing front matter: $f"

@@ -24,6 +24,8 @@ This repository is the owner's second brain and activity log. Your job is to kee
 - A person → `people/firstname-lastname.md`
 - A significant choice → `decisions/YYYY-MM-DD-title.md`
 
+- Setup instructions for others → `setup-guide/` (keep it generic: no personal content)
+
 ## Commits
 
 After changing notes, commit with a short imperative message, for example `Log 2026-03-04 and add Acme kickoff meeting`. Group one logical session into one commit. Do not push unless asked, or unless the owner has said pushes are routine.

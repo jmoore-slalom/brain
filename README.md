@@ -16,6 +16,8 @@ A personal knowledge base and work log, kept as plain Markdown in Git. It replac
 | `decisions/` | Decision records: what was decided, why, alternatives considered. |
 | `archive/` | Finished projects and stale notes. Move here, never delete. |
 | `templates/` | Note templates used by the skills. |
+| `setup-guide/` | Step-by-step guide for setting up this environment in Claude. Share it with others. |
+| `scripts/` | Small helper scripts. |
 | `.claude/skills/` | Skills Claude uses to maintain this brain (see below). |
 
 ## Conventions
