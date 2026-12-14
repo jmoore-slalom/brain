@@ -70,6 +70,30 @@ Each skill also works on its own. Say "benchmark our pricing" or "run a persona 
 - **A pursuit project.** Keep each pursuit's files together, for example under `projects/<client>-rfp/` in this repo or in a firm-approved location. See the data rules below.
 - **Optional.** The deep-research skill, which `external-research` uses when installed.
 
+## Get the skills into Claude (so they run in a project)
+
+The skills in this repo load only in sessions that have the repo attached. In a separate Claude project or chat you may see an error like "`/pursuit-response` isn't installed in this session." To fix it, add the skills to your Claude account, or have an owner provision them for the whole organization.
+
+**1. Package the skills.** Each skill uploads as a zip file with one folder inside it and `SKILL.md` at that folder's root. From the repo:
+
+```
+scripts/package-skills.sh ~/skill-packages pursuit-response external-research review-capture solution-brief evaluator-personas price-benchmarking pursuit-scoring orals-working-session
+```
+
+Leave off the skill names to package every skill. Skills with a `references/` folder, such as `evaluator-personas` and `pursuit-scoring`, keep it inside the zip.
+
+**2. Upload for yourself.** In Claude, go to **Customize > Skills**, upload each zip, and turn the skill on. Individual members can upload their own skills once skills are enabled for the organization. On Enterprise plans an owner must first enable **Code execution and file creation** and **Skills** under **Organization settings > Plugins & skills**.
+
+**3. Or provision for everyone (best for sharing across the firm).** An organization owner goes to **Organization settings > Plugins & skills**, clicks **Add**, and chooses **Upload a skill**. The skill then appears for everyone in **Customize > Skills**, so colleagues do not upload it themselves, and it also loads in Claude Code for people who sign in with their Claude account. Owners can instead allow sharing with the organization or with groups, using the sharing toggles on the **Policy** tab.
+
+**4. Check.** Start a new chat in the pursuit's project and type `/pursuit-response` or ask "which pursuit skills do you have?" If it is missing, confirm the skill is toggled on in **Customize > Skills** and that your organization allows custom skills.
+
+**5. Cloud and Cowork sessions.** For cloud sessions, Cowork sessions and cloud threads in a project, the skill must be enabled on your claude.ai account (step 2 or 3). A skill committed to a repo's `.claude/skills/` folder also loads in Claude Code sessions in that repo.
+
+**Keep one source of truth.** Edit skills in this repo, then repackage and re-upload them, so the account copy and the repo copy do not drift apart. If a skill has the same name at several levels, one copy wins, so remove old uploads when you replace them.
+
+Interface names change. If a menu differs, check [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization).
+
 ## How to install a skill
 
 You will receive each skill as a `.skill` file. To add one:
