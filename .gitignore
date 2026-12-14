@@ -1,0 +1,18 @@
+# Obsidian local settings and caches
+.obsidian/
+.trash/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Secrets - never commit
+.env
+*.pem
+*.key
+secrets/
+
+# Claude local settings
+.claude/settings.local.json

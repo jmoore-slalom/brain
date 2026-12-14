@@ -1,0 +1,25 @@
+name: Check notes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  front-matter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every note has front matter
+        run: |
+          missing=0
+          while IFS= read -r f; do
+            case "$f" in
+              ./README.md|./CLAUDE.md|./templates/*|./.claude/*|./.github/*) continue ;;
+            esac
+            if [ "$(head -n1 "$f")" != "---" ]; then
+              echo "Missing front matter: $f"
+              missing=1
+            fi
+          done < <(find . -name "*.md" -not -path "./.git/*")
+          exit $missing
