@@ -48,7 +48,11 @@ copy README.md
 copy CLAUDE.md
 copy resources/tag-vocabulary.md
 copy scripts/new-daily.sh
+copy scripts/package-skills.sh
 [ "$include_archive" -eq 1 ] && copy archive/skills
+
+# Fresh upload-ready zips of every shared skill, built from the source skills
+"$src/scripts/package-skills.sh" "$target/dist/skills" >/dev/null
 
 # Empty note folders so the structure is intact
 for d in inbox daily projects areas resources people meetings decisions archive; do

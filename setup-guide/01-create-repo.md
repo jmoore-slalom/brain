@@ -41,7 +41,8 @@ scripts/export-shared.sh ~/brain-shared
 
 The script:
 
-- copies `.claude/skills/`, `setup-guide/`, `templates/`, the GitHub check, `README.md`, `CLAUDE.md`, the tag vocabulary and `scripts/new-daily.sh`
+- copies `.claude/skills/`, `setup-guide/`, `templates/`, the GitHub check, `README.md`, `CLAUDE.md`, the tag vocabulary, `scripts/new-daily.sh` and `scripts/package-skills.sh`
+- builds fresh upload-ready zips of every shared skill in `dist/skills/`
 - leaves out your daily notes, meetings, people, projects, areas, decisions, inbox and archive, and recreates those folders empty
 - resets the "Owner profile" in `CLAUDE.md` to `TODO`
 - starts a new Git repository with one commit and no history of yours

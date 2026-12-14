@@ -90,6 +90,15 @@ Leave off the skill names to package every skill. Skills with a `references/` fo
 
 **5. Cloud and Cowork sessions.** For cloud sessions, Cowork sessions and cloud threads in a project, the skill must be enabled on your claude.ai account (step 2 or 3). A skill committed to a repo's `.claude/skills/` folder also loads in Claude Code sessions in that repo.
 
+**Download the ready-made zips.** Upload-ready zips for the pursuit skills are kept in the repo at `dist/skills/`. Open the repo on GitHub, click a zip, and choose **Download raw file**. Or use **Code > Download ZIP** on the repo's main page and unzip it.
+
+**Keep the zips current.** Whenever you change a skill, run `scripts/package-skills.sh dist/skills <name>` and push, so the downloadable zip stays current. For example:
+
+```
+scripts/package-skills.sh dist/skills pursuit-response
+git add -A && git commit -m "Update pursuit-response" && git push
+```
+
 **Keep one source of truth.** Edit skills in this repo, then repackage and re-upload them, so the account copy and the repo copy do not drift apart. If a skill has the same name at several levels, one copy wins, so remove old uploads when you replace them.
 
 Interface names change. If a menu differs, check [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization).
