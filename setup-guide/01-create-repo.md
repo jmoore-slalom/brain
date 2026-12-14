@@ -33,13 +33,30 @@ The starter includes one sample daily note under `daily/`. Delete it if it is no
 
 ## Make it a template (for the person sharing)
 
-If you are the one distributing this setup:
+If you are the one distributing this setup, keep your real brain private and publish a separate clean copy. Build the copy with the export script, which you can re-run every time you change a skill:
 
-1. Remove personal content: your daily notes, meetings, people, projects, and the "Owner profile" values in `CLAUDE.md`.
-2. In the repo on GitHub, go to **Settings**, then tick **Template repository**.
-3. Share the repo link. Others use **Use this template** to get their own independent private copy.
+```
+scripts/export-shared.sh ~/brain-shared
+```
 
-A template repo must be visible to the people you share it with. Keep your real brain in a separate private repo.
+The script:
+
+- copies `.claude/skills/`, `setup-guide/`, `templates/`, the GitHub check, `README.md`, `CLAUDE.md`, the tag vocabulary and `scripts/new-daily.sh`
+- leaves out your daily notes, meetings, people, projects, areas, decisions, inbox and archive, and recreates those folders empty
+- resets the "Owner profile" in `CLAUDE.md` to `TODO`
+- starts a new Git repository with one commit and no history of yours
+
+Add `--include-archive` if you also want the archived skills shared.
+
+To guard against leaking a name, list words in `scripts/export-denylist.txt`, one per line. If any appear in the export, the script stops and shows every match.
+
+To publish or update the shared copy:
+
+1. First time only: create an empty repo in the right GitHub organization, then in the export folder run `git remote add origin <url>` and `git push -u origin main`. In **Settings**, tick **Template repository**.
+2. To update later: re-run the script into a new folder, copy its contents over the shared repo's working copy (or replace the repo's files), review `git diff`, commit and push.
+3. Colleagues use **Use this template** to get their own independent private copy. Changes you push later do not reach copies they already made, so tell them when skills change and how to pull the new versions (copy the updated `.claude/skills/` folders).
+
+A template repo must be visible to the people you share it with. The export script lives only in your own brain; it is not copied into the shared repo.
 
 ## Checkpoint
 

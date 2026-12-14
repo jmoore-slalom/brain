@@ -1,0 +1,3 @@
+# Optional. Words that must not appear in a shared export, one per line.
+# Lines starting with # are ignored. Leave empty to share everything.
+# Example: put a client name here to be sure no file in the export mentions it.
