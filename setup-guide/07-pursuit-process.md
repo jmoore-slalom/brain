@@ -128,8 +128,6 @@ The training is a draft, and some of it differs from the installed skills. Resol
 |---|---|---|
 | Response format | Choose microsite or deck at kickoff. Most responses today are microsites | `pursuit-response` builds a Word document in the firm template and says there is no site |
 | Microsite edit loop | Not yet defined | Not covered |
-| Number of win themes | Five at most | `solution-brief`: three at most. Four means the brief hasn't decided |
-| Theme redirect | "Six themes. Decide." | "Four themes. Decide." |
 | Brief length | One page in principle, often several pages in practice | One page, brutally short |
 
 Open items the training itself marks as still to confirm: what Deal Forge is and who runs it, gate pass criteria and the meaning of "canon," the weekday status digest, the red team recruiting process, the deal review template, and orals session templates.

@@ -29,7 +29,7 @@ Use this exact shape:
 
 **2. Their situation, in their words.** One short paragraph of what it's like to live in their current state — pulled from their language in the RFP, tickets, or transcripts, not ours. Evaluators buy relief before they buy method.
 
-**3. Win themes — three max.** Four themes means the brief hasn't decided. For each: the claim, why us specifically, and the proof. Every claim gets a real proof point, or a [TBV] tag with an owner and a date, — no unverified numbers, ever. If a theme has no proof, say so plainly: change the theme, not the facts.
+**3. Win themes — up to five.** Six themes means the brief hasn't decided. Fewer is stronger: use five only when each one has its own proof and each matters to a different evaluator. For each: the claim, why us specifically, and the proof. Every claim gets a real proof point, or a [TBV] tag with an owner and a date, — no unverified numbers, ever. If a theme has no proof, say so plainly: change the theme, not the facts.
 
 **4. How value gets measured.** The formulas or measures the client would actually use — in their units (labs, trucks, tickets, hours), not consulting abstractions.
 
@@ -60,4 +60,4 @@ Run in one chat per pursuit, with the RFP and the staffing plan attached. Placeh
 4. `Fold in [LIST]. Show me exactly what changed.`
 5. `List every [TBV] and every open call with its owner and date. Which ones block generation?`
 
-Redirects: `[SECTION] landed. Stop touching it.` / `That is our language. Quote theirs.` / `Four themes. Decide.` / `That is from you, not the plan. Cut it or make it an open call.`
+Redirects: `[SECTION] landed. Stop touching it.` / `That is our language. Quote theirs.` / `Six themes. Decide.` / `That is from you, not the plan. Cut it or make it an open call.`
