@@ -13,6 +13,20 @@ This repository is the owner's second brain and activity log. Your job is to kee
 7. **Do not invent facts.** If something is unclear (a date, an owner, a name), leave a `TODO:` marker instead of guessing.
 8. **No secrets.** Never write passwords, tokens or keys into notes. Warn the owner if they paste one.
 
+## Activity logging (always on)
+
+The owner wants to be able to recall what happened on what day. Log without being asked.
+
+1. **Every session, log the work.** Before a session ends, and after any meaningful step (something built, decided, sent, fixed or learned), add entries to today's note at `daily/YYYY/YYYY-MM-DD.md`. Create the note with `scripts/new-daily.sh` or from `templates/daily.md` if it does not exist. Use the actual date from the conversation or `date +%F`.
+2. **Keep entries short.** One line per item: what was done and the outcome, in plain words. Add a link to the related note, skill, project or file when one exists. No narration of steps and no pasted content.
+3. **Put each thing in the right section.** Work done goes under **Log**, meetings under **Meetings** (link the meeting note), choices under **Decisions** (with the reason in a few words), insights under **Learned / notes**, and unfinished items as `- [ ]` under **Open items carried forward**.
+4. **Append, never rewrite.** Add to the day's note and keep earlier entries. Do not log the same item twice.
+5. **Capture work from every session**, not only work in this repo: if the owner tells you what they did elsewhere (another project, a meeting, a call), log it too.
+6. **Backfill when asked.** When the owner describes past days, write each to its own date's note.
+7. **Confidentiality.** Record what happened, not the confidential content. Refer to clients, pursuits and people by name as labels, but never put pricing, rate or margin figures, proposal text, evaluator intel or other confidential client material in a note. Point to where it lives instead, such as the SharePoint folder or the pursuit's Claude project.
+8. **Commit and push the log.** Commit notes with `Log YYYY-MM-DD` and push to `origin main` at the end of the session so the record is saved. This is approved as routine for log entries and the notes they link to. Push other kinds of changes only when asked.
+9. **If you cannot save** (the repo is not attached or you lack push access), say so in one line and give the owner the log text to paste into the next session.
+
 ## Where things go
 
 - Unknown or rushed → `inbox/`
@@ -28,7 +42,7 @@ This repository is the owner's second brain and activity log. Your job is to kee
 
 ## Commits
 
-After changing notes, commit with a short imperative message, for example `Log 2026-03-04 and add Acme kickoff meeting`. Group one logical session into one commit. Do not push unless asked, or unless the owner has said pushes are routine.
+After changing notes, commit with a short imperative message, for example `Log 2026-03-04 and add Acme kickoff meeting`. Group one logical session into one commit. Pushing log entries is routine (see Activity logging). Do not push other changes unless asked.
 
 ## Style
 
