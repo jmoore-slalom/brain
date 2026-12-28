@@ -49,6 +49,8 @@ copy CLAUDE.md
 copy resources/tag-vocabulary.md
 copy scripts/new-daily.sh
 copy scripts/package-skills.sh
+# A blank priorities note for the new owner, not yours
+sed "s/{{date}}/$(date +%F)/g" "$src/templates/active-priorities.md" > "$target/active-priorities.md"
 [ "$include_archive" -eq 1 ] && copy archive/skills
 
 # Fresh upload-ready zips of every shared skill, built from the source skills

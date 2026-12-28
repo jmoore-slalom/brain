@@ -20,6 +20,8 @@ A personal knowledge base and work log, kept as plain Markdown in Git. It replac
 | `scripts/` | Small helper scripts. |
 | `.claude/skills/` | Skills Claude uses to maintain this brain (see below). |
 
+The note `active-priorities.md` at the repo root holds the owner's current priorities. The owner updates it, and Claude reads it at the start of each session.
+
 ## Conventions
 
 - Filenames: lowercase, hyphens, no spaces. Dated notes start with `YYYY-MM-DD`.

@@ -13,10 +13,11 @@ Read in this order: `CLAUDE.md`, then `README.md`, then everything else in the r
 At the start of every session in this repo, do this before other work, and tell the owner in one line what you did:
 
 1. Read `CLAUDE.md` and `README.md`.
-2. Open the most recent daily note before today in `daily/` (the previous weekday when today is Monday). Pick up its open `- [ ]` items and its "Tomorrow" line.
-3. Scan `projects/*/README.md` for `status: active` and note any with no log entry in 14 days.
-4. If today's note does not exist, create it with `scripts/new-daily.sh` and carry the open items forward.
-5. If the repo has no earlier daily note or active projects, say so and continue.
+2. Read `active-priorities.md`. Keep the top priorities in mind for the session. If its `updated` date is more than 14 days old, or the top priorities are still `TODO`, say so in one line and offer to help refresh it.
+3. Open the most recent daily note before today in `daily/` (the previous weekday when today is Monday). Pick up its open `- [ ]` items and its "Tomorrow" line.
+4. Scan `projects/*/README.md` for `status: active` and note any with no log entry in 14 days.
+5. If today's note does not exist, create it with `scripts/new-daily.sh` and carry the open items forward.
+6. If the repo has no earlier daily note or active projects, say so and continue.
 
 If the repo is not attached or is out of date, run `git pull` first, and say so if you cannot.
 
@@ -45,8 +46,13 @@ The owner wants to be able to recall what happened on what day. Log without bein
 8. **Commit and push the log.** Commit notes with `Log YYYY-MM-DD` and push to `origin main` at the end of the session so the record is saved. This is approved as routine for log entries and the notes they link to. Push other kinds of changes only when asked.
 9. **If you cannot save** (the repo is not attached or you lack push access), say so in one line and give the owner the log text to paste into the next session.
 
+## Active priorities
+
+`active-priorities.md` at the repo root is the owner's own list of what matters now. The owner updates it. Do not edit it unless asked. When work in a session bears on a priority, mention it, and when something looks stale or missing, suggest the change and let the owner decide. Use it to order your suggestions, and to say when requested work does not match a top priority.
+
 ## Where things go
 
+- Current priorities → `active-priorities.md` (root)
 - Unknown or rushed → `inbox/`
 - What happened today → `daily/YYYY/YYYY-MM-DD.md`
 - A meeting → `meetings/YYYY/YYYY-MM-DD-short-title.md`, and a one-line entry in that day's daily note
