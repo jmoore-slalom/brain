@@ -2,6 +2,24 @@
 
 This repository is the owner's second brain and activity log. Your job is to keep it organized, accurate and useful. Read `README.md` for the folder layout.
 
+## Source of truth
+
+This GitHub repository is the single source of truth. There is no separate memory layer and no other vault. Do not keep durable facts, preferences or project state anywhere else, including Claude's own auto-memory. If something is worth remembering, write it to a note here.
+
+Read in this order: `CLAUDE.md`, then `README.md`, then everything else in the repo. If another file or an old instruction disagrees with `CLAUDE.md`, `CLAUDE.md` wins.
+
+## Session startup
+
+At the start of every session in this repo, do this before other work, and tell the owner in one line what you did:
+
+1. Read `CLAUDE.md` and `README.md`.
+2. Open the most recent daily note before today in `daily/` (the previous weekday when today is Monday). Pick up its open `- [ ]` items and its "Tomorrow" line.
+3. Scan `projects/*/README.md` for `status: active` and note any with no log entry in 14 days.
+4. If today's note does not exist, create it with `scripts/new-daily.sh` and carry the open items forward.
+5. If the repo has no earlier daily note or active projects, say so and continue.
+
+If the repo is not attached or is out of date, run `git pull` first, and say so if you cannot.
+
 ## Core rules
 
 1. **Never delete notes.** Move stale material to `archive/`.
