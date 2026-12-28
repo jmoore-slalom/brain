@@ -12,14 +12,12 @@ Owner-maintained. Update this note whenever priorities change. Claude reads it a
 **Last updated:** 2026-12-28
 
 ## Top priorities (five at most)
-1. TODO
-2. 
-3. 
+1. Respond to the IND - CCWIS - 2026 RFP (the only active priority right now)
 
 ## In progress
 | Item | Why it matters | Next action | Due |
 |---|---|---|---|
-|  |  |  |  |
+| IND - CCWIS - 2026 RFP response | Only active priority | TODO: start with `pursuit-response` (kickoff, requirements list, calendar) | TODO: RFP due date |
 
 ## Waiting on others
 - 
